@@ -20,7 +20,7 @@
 </main>
 <section id="adminApp" class="adminwrap hidden"><div class="brand">RAZA GAMING · ADMIN</div><div class="top"><div><b id="adminWelcome">Admin Dashboard</b><div class="small">Dealer accounts, records and device approvals</div></div><button class="btn red" onclick="logout()">LOGOUT</button></div><div class="adminnav"><button class="btn green" onclick="adminTab('dealers')">DEALERS</button><button class="btn" onclick="adminTab('records')">RECORDS / PDF</button><button class="btn" onclick="adminTab('devices')">DEVICES</button><button class="btn" onclick="adminTab('activity')">ACTIVITY</button></div><div id="adminMsg" class="toast"></div>
 <section id="adminDealers" class="panel"><div class="head">Create Dealer</div><div class="admin-grid"><div class="field"><label>Username</label><input id="newDealerUser" placeholder="Dealer username"></div><div class="field"><label>Temporary Password (8+)</label><input id="newDealerPass" type="password" placeholder="Password"></div></div><button class="btn green" style="width:100%;margin-top:8px" onclick="createDealer()">CREATE DEALER</button><div class="head" style="margin-top:14px">Dealer Accounts</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Dealer</th><th>Status</th><th>Actions</th></tr></thead><tbody id="dealerRows"></tbody></table></div></section>
-<section id="adminRecords" class="panel hidden"><div class="head">Dealer Records & PDF</div><div class="admin-grid"><div class="field"><label>Dealer</label><select id="recordDealer"></select></div><div class="field"><label>Select Date</label><input type="date" id="recordDate"></div><div class="field"><label>Select Draw Time</label><select id="recordHour"></select></div></div><button class="btn green" style="width:100%;margin-top:8px" onclick="loadClientRecords()">VIEW RECORDS</button><div id="clientRecordResults" style="overflow:auto;margin-top:8px"></div><button class="btn dark" style="width:100%;margin-top:8px" onclick="adminPDF()">DOWNLOAD DEALER PDF</button></section>
+<section id="adminRecords" class="panel hidden"><div class="head">Dealer Records & PDF</div><div class="admin-grid"><div class="field"><label>Dealer</label><select id="recordDealer"></select></div><div class="field"><label>Select Date</label><input type="date" id="recordDate"></div><div class="field"><label>Select Draw Time</label><select id="recordHour"></select></div></div><button class="btn green" style="width:100%;margin-top:8px" onclick="loadClientRecords()">VIEW RECORDS</button><div id="clientRecordResults" style="overflow:auto;margin-top:8px"></div><div class="entry-actions"><button class="btn green" onclick="adminPDF('summary')">SUMMARY PDF</button><button class="btn dark" onclick="adminPDF('ledger')">LEDGER PDF</button></div></section>
 <section id="adminDevices" class="panel hidden"><div class="head">Device Approvals & Location</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Dealer / Device</th><th>Location</th><th>Status</th><th>Action</th></tr></thead><tbody id="deviceRows"></tbody></table></div></section>
 <section id="adminActivity" class="panel hidden"><div class="head">Recent Activity</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th></tr></thead><tbody id="activityRows"></tbody></table></div></section></section>
 <script>
@@ -43,41 +43,66 @@ setInterval(tick,250);setInterval(()=>{if(me?.role==='DEALER'){refreshEntries().
 function setActive(el){activeField=el}function press(k){if(closing)return toast('Entry is closed.');if(!activeField)return;activeField.value+=k;if(activeField===$('number')&&activeField.value.length>12)activeField.value=activeField.value.slice(0,12)}function backspace(){if(closing)return toast('Entry is closed.');if(activeField)activeField.value=activeField.value.slice(0,-1)}
 function clearForm(){['number','firstPrice','secondPrice'].forEach(id=>$(id).value='');editId=null;activeField=$('number');$('editmode').textContent='';$('saveBtn').textContent='SAVE ENTRY'}
 function money(n){return Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2})}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
-async function refreshEntries(){const d=await api('listEntries');entries=d.entries||[];drawInfo=d.draw;render()}
-function render(){const host=$('entryList');$('entryCount').textContent=entries.length+' entries';host.innerHTML=entries.length?entries.map(e=>`<div class="entryrow"><div><div class="entrymain">${esc(e.number)}</div><div class="entrysub">First: ${money(e.firstPrice)} · Second: ${money(e.secondPrice)}</div></div><div class="actions"><button class="edit" onclick="editEntry('${esc(e.id)}')" ${closing?'disabled':''}>Edit</button><button class="delete" onclick="deleteEntry('${esc(e.id)}')" ${closing?'disabled':''}>Delete</button></div></div>`).join(''):'<div class="empty">No entries saved for this draw.</div>';const f=entries.reduce((a,e)=>a+Number(e.firstPrice||0),0),s=entries.reduce((a,e)=>a+Number(e.secondPrice||0),0);$('firstTotal').textContent=money(f);$('secondTotal').textContent=money(s);$('combinedTotal').textContent=money(f+s)}
-async function saveEntry(){
+async function refreshEntries(){
+ const d=await api('listEntries');drawInfo=d.draw;
+ const server=d.entries||[],queued=JSON.parse(localStorage.getItem(QUEUE)||'[]');
+ const serverIds=new Set(server.map(e=>String(e.id)));
+ const pending=queued.filter(q=>!serverIds.has(String(q.id))).map(q=>({...q,drawDate:drawInfo?.date||pkDate(),drawHour:drawInfo?.drawHour??nowPK().getHours(),dealerName:me?.username||'',dealerId:me?.id||'',pending:true}));
+ entries=[...pending,...server];render();
+}
+function render(){const host=$('entryList');$('entryCount').textContent=entries.length+' entries';host.innerHTML=entries.length?entries.map(e=>`<div class="entryrow"><div><div class="entrymain">${esc(e.number)}</div><div class="entrysub">First: ${money(e.firstPrice)} · Second: ${money(e.secondPrice)} · ${e.pending?"Pending sync":"Synced"}</div></div><div class="actions"><button class="edit" onclick="editEntry('${esc(e.id)}')" ${closing?'disabled':''}>Edit</button><button class="delete" onclick="deleteEntry('${esc(e.id)}')" ${closing?'disabled':''}>Delete</button></div></div>`).join(''):'<div class="empty">No entries saved for this draw.</div>';const f=entries.reduce((a,e)=>a+Number(e.firstPrice||0),0),s=entries.reduce((a,e)=>a+Number(e.secondPrice||0),0);$('firstTotal').textContent=money(f);$('secondTotal').textContent=money(s);$('combinedTotal').textContent=money(f+s)}
+function saveEntry(){
  if(closing)return toast('Entry is locked during closing.');
  const x={number:$('number').value.trim(),firstPrice:Number($('firstPrice').value||0),secondPrice:Number($('secondPrice').value||0)};
  if(!x.number)return toast('Enter a number first.');
  if(!x.firstPrice&&!x.secondPrice)return toast('Enter First Price or Second Price.');
  const payload={...x,id:editId||uid()};
- // Apply immediately on screen; syncing happens in the background.
  const old=entries.find(e=>String(e.id)===String(payload.id));
- const optimistic={...(old||{}),...payload,drawDate:drawInfo?.date||pkDate(),drawHour:drawInfo?.drawHour??nowPK().getHours(),dealerName:me?.username||'',dealerId:me?.id||''};
+ const optimistic={...(old||{}),...payload,drawDate:drawInfo?.date||pkDate(),drawHour:drawInfo?.drawHour??nowPK().getHours(),dealerName:me?.username||'',dealerId:me?.id||'',pending:true};
  if(old)entries=entries.map(e=>String(e.id)===String(payload.id)?optimistic:e);else entries=[optimistic,...entries];
- render();
- $('number').value='';editId=null;activeField=$('number');$('editmode').textContent='';$('saveBtn').textContent='SAVE ENTRY';$('saveBtn').disabled=closing;
+ // Clear the number and paint the entry before starting any network request.
+ $('number').value='';editId=null;activeField=$('number');$('editmode').textContent='';$('saveBtn').textContent='SAVE ENTRY';
  const q=JSON.parse(localStorage.getItem(QUEUE)||'[]');
- if(!q.some(v=>String(v.id)===String(payload.id))){q.push(payload);localStorage.setItem(QUEUE,JSON.stringify(q))}
- toast('Entry added. Syncing in background…');
- syncQueue();
+ if(!q.some(v=>String(v.id)===String(payload.id))){q.push(payload);localStorage.setItem(QUEUE,JSON.stringify(q));}
+ render();toast('Entry added. Syncing in background.');
+ // Defer sync until after the browser has painted the updated list.
+ setTimeout(()=>syncQueue(),0);
 }
 async function syncQueue(){
  if(window.rgSyncBusy)return;
  let q=JSON.parse(localStorage.getItem(QUEUE)||'[]');if(!q.length)return;
- window.rgSyncBusy=true;const remain=[];
+ window.rgSyncBusy=true;
  try{
-  for(const item of q){try{await api('saveEntry',item)}catch{remain.push(item)}}
-  localStorage.setItem(QUEUE,JSON.stringify(remain));
-  if(q.length!==remain.length){await refreshEntries().catch(()=>{});if(remain.length)toast(remain.length+' entry/entries waiting for sync');}
- }finally{window.rgSyncBusy=false}
+  for(const item of q){
+   try{
+    await api('saveEntry',item);
+    const latest=JSON.parse(localStorage.getItem(QUEUE)||'[]').filter(v=>String(v.id)!==String(item.id));
+    localStorage.setItem(QUEUE,JSON.stringify(latest));
+    entries=entries.map(e=>String(e.id)===String(item.id)?({...e,pending:false}):e);render();
+   }catch(err){/* Keep it queued; retry when online or on the next background cycle. */}
+  }
+ }finally{window.rgSyncBusy=false;}
 }
 function editEntry(id){if(closing)return toast('Editing is locked during closing.');const e=entries.find(x=>String(x.id)===String(id));if(!e)return;$('number').value=e.number;$('firstPrice').value=e.firstPrice||'';$('secondPrice').value=e.secondPrice||'';editId=e.id;activeField=$('number');$('editmode').textContent='EDITING';$('saveBtn').textContent='UPDATE ENTRY'}
 async function deleteEntry(id){if(closing)return toast('Deleting is locked during closing.');if(!confirm('Delete this entry?'))return;try{await api('deleteEntry',{id});await refreshEntries();toast('Entry deleted.')}catch(e){toast(e.message)}}
 async function filterHistory(){const host=$('historyResults');host.innerHTML='<div class="empty">Loading...</div>';try{const d=await api('history',{date:$('historyDate').value,hour:$('historyHour').value});host.innerHTML=rowsHtml(d.entries||[],false)}catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
 function rowsHtml(list,actions){if(!list.length)return '<div class="empty">No records found.</div>';return list.map(e=>`<div class="entryrow"><div><div class="entrymain">${esc(e.number)}</div><div class="entrysub">${esc(e.drawDate)} · ${esc(hourLabel(e.drawHour))} · First ${money(e.firstPrice)} · Second ${money(e.secondPrice)}</div></div></div>`).join('')}
 async function downloadPDF(kind){try{const d=await api('report',{date:$('reportDate').value,hour:$('reportHour').value});printReport(kind,d.entries||[],d.totals,'Dealer Report')}catch(e){toast(e.message)}}
-function printReport(kind,list,totals,heading){const title=kind==='summary'?'Summary':'Ledger';const content=kind==='summary'?`<h2>${title}</h2><p>Records: ${list.length}</p><p>First: ${money(totals?.first)} | Second: ${money(totals?.second)} | Total: ${money(totals?.total)}</p>`:`<h2>${title}</h2><table><tr><th>Date</th><th>Hour</th><th>Number</th><th>First</th><th>Second</th></tr>${list.map(e=>`<tr><td>${esc(e.drawDate)}</td><td>${esc(hourLabel(e.drawHour))}</td><td>${esc(e.number)}</td><td>${money(e.firstPrice)}</td><td>${money(e.secondPrice)}</td></tr>`).join('')}</table>`;const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to save PDF.');w.document.write(`<html><head><title>RAZA GAMING ${title}</title><style>body{font:14px Arial;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:8px;text-align:left}</style></head><body><h1>RAZA GAMING</h1><p>${esc(heading)} · ${esc(me?.username||'')}</p>${content}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function printReport(kind,list,totals,heading){
+ const title=kind==='summary'?'Daily Summary':'Ledger';
+ const byHour={};
+ list.forEach(e=>{const h=Number(e.drawHour);(byHour[h]||(byHour[h]=[])).push(e)});
+ const hours=Object.keys(byHour).map(Number).sort((a,b)=>a-b);
+ const grandFirst=list.reduce((s,e)=>s+Number(e.firstPrice||0),0),grandSecond=list.reduce((s,e)=>s+Number(e.secondPrice||0),0),grand=grandFirst+grandSecond;
+ let content='';
+ if(kind==='summary'){
+  content=`<h2>Daily Summary</h2><table><tr><th>Draw Name</th><th>First Price</th><th>Second Price</th><th>Draw Total</th></tr>${hours.map(h=>{const rows=byHour[h],f=rows.reduce((s,e)=>s+Number(e.firstPrice||0),0),v=rows.reduce((s,e)=>s+Number(e.secondPrice||0),0);return `<tr><td>Draw ${esc(hourLabel(h))}</td><td>${money(f)}</td><td>${money(v)}</td><td>${money(f+v)}</td></tr>`}).join('')}<tr class="total"><th>GRAND TOTAL</th><th>${money(grandFirst)}</th><th>${money(grandSecond)}</th><th>${money(grand)}</th></tr></table>`;
+ } else {
+  content=`<h2>Ledger</h2>${hours.map(h=>`<h3>Draw ${esc(hourLabel(h))}</h3><table><tr><th>Number</th><th>First Price</th><th>Second Price</th><th>Total</th></tr>${byHour[h].map(e=>`<tr><td>${esc(e.number)}</td><td>${money(e.firstPrice)}</td><td>${money(e.secondPrice)}</td><td>${money(Number(e.firstPrice||0)+Number(e.secondPrice||0))}</td></tr>`).join('')}<tr class="total"><th>Draw Total</th><th>${money(byHour[h].reduce((s,e)=>s+Number(e.firstPrice||0),0))}</th><th>${money(byHour[h].reduce((s,e)=>s+Number(e.secondPrice||0),0))}</th><th>${money(byHour[h].reduce((s,e)=>s+Number(e.firstPrice||0)+Number(e.secondPrice||0),0))}</th></tr></table>`).join('')}<h3>Grand Total</h3><table><tr><th>First Price</th><th>Second Price</th><th>Total Amount</th></tr><tr class="total"><td>${money(grandFirst)}</td><td>${money(grandSecond)}</td><td>${money(grand)}</td></tr></table>`;
+ }
+ const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to save PDF.');
+ w.document.write(`<html><head><title>RAZA GAMING ${title}</title><style>body{font:14px Arial;padding:24px;color:#111}table{border-collapse:collapse;width:100%;margin:8px 0 18px}td,th{border:1px solid #555;padding:8px;text-align:right}td:first-child,th:first-child{text-align:left}.total{font-weight:bold;background:#f1f1f1}h1,h2,h3{margin:10px 0}h3{font-size:15px}</style></head><body><h1>RAZA GAMING</h1><p>${esc(heading)} · ${esc(me?.username||'')} · ${esc($('reportDate')?.value||$('recordDate')?.value||'')}</p>${content}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+}
 function adminTab(which){['dealers','records','devices','activity'].forEach(x=>$('admin'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==which))}
 async function loadAdmin(){const [u,d,a]=await Promise.all([api('adminUsers'),api('devices'),api('activity')]);adminUsers=u.users||[];renderDealers();renderDevices(d.devices||[]);renderActivity(a.activity||[]);$('recordDealer').innerHTML=adminUsers.filter(x=>x.role==='DEALER').map(x=>`<option value="${esc(x.id)}">${esc(x.username)}</option>`).join('')}
 function adminMsg(t){$('adminMsg').textContent=t;$('adminMsg').style.display='block'}
@@ -89,6 +114,6 @@ function renderDevices(ds){$('deviceRows').innerHTML=ds.map(d=>`<tr><td>${esc(d.
 async function deviceApproval(id,approved){try{await api('approveDevice',{id,approved});await loadAdmin();adminMsg('Device status updated.')}catch(e){adminMsg(e.message)}}
 function renderActivity(list){$('activityRows').innerHTML=list.map(a=>`<tr><td>${esc(a.time)}</td><td>${esc(a.username)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="4">No activity.</td></tr>'}
 async function loadClientRecords(){try{const d=await api('clientReport',{id:$('recordDealer').value,date:$('recordDate').value,hour:$('recordHour').value});clientRows=d.entries||[];clientTotals=d.totals;$('clientRecordResults').innerHTML=`<p><b>${esc(d.client.username)}</b> · ${clientRows.length} entries · First ${money(clientTotals.first)} · Second ${money(clientTotals.second)} · Total ${money(clientTotals.total)}</p><div class="admin-table-wrap"><table class="admin-table"><tr><th>Date</th><th>Hour</th><th>Number</th><th>First</th><th>Second</th></tr>${clientRows.map(e=>`<tr><td>${esc(e.drawDate)}</td><td>${esc(hourLabel(e.drawHour))}</td><td>${esc(e.number)}</td><td>${money(e.firstPrice)}</td><td>${money(e.secondPrice)}</td></tr>`).join('')}</table></div>`}catch(e){$('clientRecordResults').textContent=e.message}}
-function adminPDF(){if(!clientRows.length&&!clientTotals)return adminMsg('Load dealer records first.');printReport('ledger',clientRows,clientTotals,'Admin Dealer Ledger')}
+function adminPDF(kind='ledger'){if(!clientRows.length&&!clientTotals)return adminMsg('Load dealer records first.');printReport(kind,clientRows,clientTotals,'Admin Dealer Report')}
 resume();
 </script></body></html>
