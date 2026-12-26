@@ -1,608 +1,68 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#16834a">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RAZA GAMING</title>
 <style>
-:root{--green:#16834a;--green2:#0e6738;--pale:#eaf6ee;--bg:#f5f8f6;--white:#fff;--line:#dce7df;--text:#17251c;--muted:#65746a;--red:#b42318}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
-.wrap{max-width:560px;margin:auto;padding:10px 10px 190px}
-.brand{text-align:center;color:var(--green2);font-size:23px;font-weight:800;letter-spacing:1.4px;padding:9px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 2px 8px #153b2010}
-.row{display:flex;gap:8px;align-items:center}
-.between{justify-content:space-between}
-.grow{flex:1;min-width:0}
-label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
-input,select{width:100%;border:1px solid #cbd9ce;border-radius:8px;padding:11px;background:#fff;font-size:16px;color:var(--text)}
-button{border:1px solid #cbd9ce;border-radius:8px;background:#f4f8f5;color:var(--text);padding:10px 12px;font-weight:700;cursor:pointer}
-button.primary{background:var(--green);border-color:var(--green);color:white}
-button.danger{color:var(--red)}
-.hidden{display:none!important}
-.muted{color:var(--muted);font-size:12px}
-.msg{padding:10px;border-radius:8px;background:var(--pale);color:var(--green2);margin:8px 0}
-.msg.err{background:#fff0ef;color:var(--red)}
-.nav{display:flex;gap:6px}
-.nav button{flex:1}
-.nav button.active{background:var(--green);color:white;border-color:var(--green)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.stat{background:var(--pale);border-radius:8px;padding:9px;text-align:center}
-.stat b{display:block;font-size:18px;color:var(--green2)}
-.stat span{font-size:11px;color:var(--muted)}
-.entrybar{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -3px 14px #173b2014}
-.entryinner{max-width:560px;margin:auto;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
-.fields{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}
-.fields input{padding:10px 7px;text-align:center}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
-.keys button{padding:9px 4px;font-size:17px;background:#f8fbf9}
-.keys button.action{background:var(--pale);color:var(--green2)}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--muted)}
-.dealer{padding:9px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
-.small{font-size:11px}
-.sync{font-size:12px;margin-top:6px;color:var(--muted);text-align:center}
-@media(max-width:380px){
-.wrap{padding-left:6px;padding-right:6px}
-.card{padding:9px}
-.fields{grid-template-columns:1.2fr 1fr 1fr}
-.fields input{font-size:14px}
-.keys button{font-size:16px;padding:8px 3px}
-}
+:root{--green:#078b48;--red:#d52d35;--ink:#17212b;--muted:#687482;--line:#dfe4e9}*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:var(--ink);font:14px Arial,sans-serif}.app{max-width:520px;margin:auto;padding:6px 6px 230px}.brand{text-align:center;font-size:19px;font-weight:800;letter-spacing:1.2px;padding:5px}.top{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center}.clock{font-size:19px;font-weight:800}.draw{font-size:11px;color:var(--muted);margin-top:3px}.status{display:inline-block;margin-top:3px;padding:3px 8px;border-radius:15px;background:#e7f7ee;color:#08763d;font-weight:800;font-size:10px}.status.closed{background:#ffeded;color:#bd1e27}.timer{text-align:right}.timer strong{font-size:19px}.timer small{display:block;color:var(--muted);font-size:10px}.nav{display:flex;gap:6px;margin:6px 0}.btn{border:1px solid #ccd4dc;border-radius:7px;padding:9px 8px;background:#eef1f4;color:#25313c;font-weight:700;font-size:12px}.btn.green{background:var(--green);border-color:var(--green);color:white}.btn.red{background:var(--red);border-color:var(--red);color:white}.btn.dark{background:#25313c;color:#fff}.btn:disabled{opacity:.45}.nav .btn{flex:1}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}.head{font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.muted{color:var(--muted);font-size:10px}.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.field label{display:block;font-size:10px;color:var(--muted);margin:0 0 3px}.field input,.field select{width:100%;min-width:0;border:1px solid #cbd3dc;border-radius:7px;padding:9px 6px;font-size:16px;font-weight:700;background:white;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #b8d2f2;border-color:#1c5fae}.entry-actions{display:flex;gap:6px;margin-top:6px}.entry-actions .btn{flex:1}.entries{border:1px solid var(--line);border-radius:7px;max-height:105px;overflow:auto}.entryrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;padding:5px 7px;border-bottom:1px solid #edf0f3}.entryrow:last-child{border:0}.entrymain{font-size:12px;font-weight:700}.entrysub{font-size:10px;color:var(--muted);margin-top:2px}.actions{display:flex;gap:4px}.actions button{font-size:10px;font-weight:700;padding:5px 7px;border-radius:5px}.edit{color:#087b40;background:#e9f7ef;border:1px solid #b8e2c8}.delete{color:#c5232c;background:#fff0f0;border:1px solid #f1c4c6}.empty{padding:10px;text-align:center;color:#99a2ac;font-style:italic;font-size:11px}.keypad-dock{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,520px);padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:#f3f5f7;border-top:1px solid #d7dde3;box-shadow:0 -4px 14px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:4px}.fixed-entry{margin:0;padding:6px 7px}.fixed-entry .field input{padding:7px 5px;font-size:15px}.fixed-entry .entry-actions{margin-top:5px}.copyright{text-align:left;color:#8a939e;font-size:9px;padding:1px 2px 0}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0}.keypad button{background:#fff;border:1px solid #d7dde3;border-radius:7px;min-height:clamp(38px,6.3vh,52px);font-size:21px;font-weight:700;color:#222;touch-action:manipulation}.keypad button.op{background:#eef3f7}.keypad button.back{background:#fff0f0;color:#c5232c}.totals{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);padding:4px 1px 0}.hidden{display:none!important}.toast{padding:7px;border-radius:7px;background:#edf6ff;color:#20517d;margin:5px 0;display:none;font-size:11px}.historyfilters{display:grid;grid-template-columns:1fr 1fr;gap:7px}.historyfilters input,.historyfilters select{width:100%;padding:9px;border:1px solid #cbd3dc;border-radius:7px;background:white}.foot{text-align:center;color:#8a939e;font-size:9px;padding:4px}.login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.login h2{text-align:center;margin:4px 0 16px}.login input{width:100%;padding:12px;border:1px solid #cbd3dc;border-radius:7px;margin:5px 0 10px;font-size:16px}.adminwrap{max-width:900px;margin:auto;padding:10px}.adminnav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.adminnav button{flex:1;min-width:110px}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{border-bottom:1px solid #e7ebef;padding:7px;text-align:left;vertical-align:top}.admin-table-wrap{overflow:auto}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.admin-grid .field input{font-size:14px}.small{font-size:10px;color:var(--muted)}@media(max-height:760px){.app{padding-bottom:205px}.keypad-dock{padding-top:4px;gap:3px}.keypad button{min-height:34px;font-size:18px}.entries{max-height:65px}.panel{padding:7px;margin:5px 0}.field input{padding:7px 5px}.nav{margin:5px 0}.fixed-entry{padding:5px 6px}.fixed-entry .field input{padding:6px 4px}}@media(max-width:390px){.admin-grid{grid-template-columns:1fr}.admin-table{font-size:11px}}
 </style>
 </head>
 <body>
-<main class="wrap">
+<section id="loginView" class="login"><div class="brand">RAZA GAMING</div><h2>Sign In</h2><label>Username</label><input id="loginUser" autocomplete="username" placeholder="Username"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password"><button class="btn green" style="width:100%" onclick="login()">LOGIN</button><div id="loginMsg" class="small" style="margin-top:10px"></div></section>
+<main id="dealerApp" class="app hidden">
 <div class="brand">RAZA GAMING</div>
-<div id="message" class="msg hidden"></div>
-
-<section id="login" class="card">
-<h3>Login</h3>
-<label>Username</label>
-<input id="username" autocomplete="username" placeholder="Username">
-<label style="margin-top:10px">Password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<button class="primary" style="width:100%;margin-top:12px" onclick="login()">Login</button>
-<p class="muted">Dealer accounts and new devices require Admin approval.</p>
-</section>
-
-<section id="app" class="hidden">
-<div class="card row between">
-<div><b id="welcome">Welcome</b><div class="muted" id="clock"></div></div>
-<div style="text-align:right"><b id="drawStatus">Checking…</b><div class="muted" id="countdown"></div></div>
-</div>
-
-<div class="nav">
-<button class="active" id="navEntry" onclick="showTab('entry')">Entry</button>
-<button id="navHistory" onclick="showTab('history')">History</button>
-<button id="navAdmin" class="hidden" onclick="showTab('admin')">Admin</button>
-</div>
-
-<section id="entryTab" class="card">
-<div class="stats">
-<div class="stat"><b id="entryCount">0</b><span>Entries</span></div>
-<div class="stat"><b id="firstTotal">0</b><span>First Price</span></div>
-<div class="stat"><b id="secondTotal">0</b><span>Second Price</span></div>
-</div>
-<h3>Current Draw Entries</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Number</th><th>First</th><th>Second</th><th>Action</th></tr></thead>
-<tbody id="currentRows"><tr><td colspan="4">No entries yet</td></tr></tbody>
-</table>
-</div>
-</section>
-
-<section id="historyTab" class="card hidden">
-<div class="row between"><h3>Entry History</h3><button onclick="loadHistory()">Refresh</button></div>
-<div class="row">
-<div class="grow"><label>Date</label><input id="historyDate" type="date"></div>
-<div class="grow"><label>Hour</label><select id="historyHour"><option value="ALL">All hours</option></select></div>
-</div>
-<button class="primary" style="margin-top:9px" onclick="loadHistory()">Apply Filter</button>
-<div class="tablewrap" style="margin-top:10px">
-<table>
-<thead><tr><th>Hour</th><th>Number</th><th>First</th><th>Second</th><th>Dealer</th></tr></thead>
-<tbody id="historyRows"></tbody>
-</table>
-</div>
-<button onclick="printHistory()" style="margin-top:9px">Print / Save PDF</button>
-</section>
-
-<section id="adminTab" class="card hidden">
-<h3>Admin – Dealers</h3>
-<label>New dealer username</label>
-<input id="newDealer" placeholder="Dealer username">
-<label style="margin-top:8px">Temporary password</label>
-<input id="newDealerPass" type="password" placeholder="At least 8 characters">
-<button class="primary" style="margin-top:9px" onclick="createDealer()">Create Dealer</button>
-<div id="dealersList" style="margin-top:12px"></div>
-<h3>Device Requests</h3>
-<div id="devicesList"></div>
-<h3>Recent Activity</h3>
-<div id="activityList"></div>
-</section>
-
-<div class="row between" style="margin-top:10px">
-<span class="muted" id="roleLabel"></span>
-<button onclick="logout()">Logout</button>
-</div>
-</section>
+<div class="top"><div><div class="clock" id="clock">--:--:--</div><div class="draw" id="drawline">Current Draw · Pakistan Standard Time</div><span class="status" id="status">CONNECTING</span></div><div class="timer"><strong id="countdown">--:--</strong><small>Time remaining before closing</small></div></div>
+<div class="nav"><button class="btn green" onclick="show('main')">MAIN ENTRY</button><button class="btn" onclick="show('history')">HISTORY</button><button class="btn" onclick="show('reports')">REPORTS / PDF</button></div><div id="toast" class="toast"></div>
+<section id="mainView"><div class="panel"><div class="head"><span>Current Draw Entries</span><span class="muted" id="entryCount">0 entries</span></div><div class="entries" id="entryList"><div class="empty">Loading entries...</div></div><div class="totals"><span>First: <b id="firstTotal">0</b></span><span>Second: <b id="secondTotal">0</b></span><span>Total: <b id="combinedTotal">0</b></span></div></div></section>
+<div class="keypad-dock" aria-label="Fixed entry area and on-screen number keypad"><div class="panel fixed-entry"><div class="head"><span>New Entry</span><span class="muted" id="editmode"></span></div><div class="fields"><div class="field"><label>Number</label><input id="number" readonly inputmode="none" placeholder="Number" onclick="setActive(this)"></div><div class="field"><label>First Price</label><input id="firstPrice" readonly inputmode="none" placeholder="First" onclick="setActive(this)"></div><div class="field"><label>Second Price</label><input id="secondPrice" readonly inputmode="none" placeholder="Second" onclick="setActive(this)"></div></div><div class="entry-actions"><button class="btn green" id="saveBtn" onclick="saveEntry()">SAVE ENTRY</button><button class="btn" onclick="clearForm()">CLEAR</button></div></div><div class="keypad"><button onclick="press('1')">1</button><button onclick="press('2')">2</button><button onclick="press('3')">3</button><button onclick="press('4')">4</button><button onclick="press('5')">5</button><button onclick="press('6')">6</button><button onclick="press('7')">7</button><button onclick="press('8')">8</button><button onclick="press('9')">9</button><button class="op" onclick="press('+')">+</button><button onclick="press('0')">0</button><button class="back" onclick="backspace()">←</button></div><div class="copyright">© Amir Raza. All rights reserved.</div></div>
+<section id="historyView" class="panel hidden"><div class="head">History</div><div class="historyfilters"><div class="field"><label>Select Date</label><input type="date" id="historyDate"></div><div class="field"><label>Select Draw Time</label><select id="historyHour"></select></div></div><button class="btn green" style="width:100%;margin-top:8px" onclick="filterHistory()">VIEW HISTORY</button><div id="historyResults" class="entries" style="margin-top:8px"><div class="empty">Select a date and draw time.</div></div></section>
+<section id="reportsView" class="panel hidden"><div class="head">PDF Reports</div><div class="historyfilters"><div class="field"><label>Select Date</label><input type="date" id="reportDate"></div><div class="field"><label>Select Draw Time</label><select id="reportHour"></select></div></div><div class="entry-actions"><button class="btn green" onclick="downloadPDF('summary')">SUMMARY PDF</button><button class="btn" onclick="downloadPDF('ledger')">LEDGER PDF</button></div><div class="muted" style="margin-top:6px">Choose a draw time for hourly reports or Full Day for daily reports.</div></section>
 </main>
-
-<div id="entryBar" class="entrybar hidden">
-<div class="entryinner">
-<div class="fields">
-<div>
-<label>Number(s) — use + between numbers</label>
-<input id="number" inputmode="none" placeholder="e.g. 12+34" onfocus="priceStep=0">
-</div>
-<div>
-<label>First Price</label>
-<input id="firstPrice" inputmode="decimal" type="number" min="0" placeholder="0" onfocus="priceStep=1">
-</div>
-<div>
-<label>Second Price</label>
-<input id="secondPrice" inputmode="decimal" type="number" min="0" placeholder="0" onfocus="priceStep=2">
-</div>
-</div>
-<div class="keys" id="keypad"></div>
-<div class="row" style="margin-top:7px">
-<button class="primary grow" onclick="saveEntry()">Save Entry</button>
-<button class="grow" onclick="clearFields()">Clear</button>
-</div>
-<div id="syncStatus" class="sync">Ready</div>
-</div>
-</div>
-
+<section id="adminApp" class="adminwrap hidden"><div class="brand">RAZA GAMING · ADMIN</div><div class="top"><div><b id="adminWelcome">Admin Dashboard</b><div class="small">Dealer accounts, records and device approvals</div></div><button class="btn red" onclick="logout()">LOGOUT</button></div><div class="adminnav"><button class="btn green" onclick="adminTab('dealers')">DEALERS</button><button class="btn" onclick="adminTab('records')">RECORDS / PDF</button><button class="btn" onclick="adminTab('devices')">DEVICES</button><button class="btn" onclick="adminTab('activity')">ACTIVITY</button></div><div id="adminMsg" class="toast"></div>
+<section id="adminDealers" class="panel"><div class="head">Create Dealer</div><div class="admin-grid"><div class="field"><label>Username</label><input id="newDealerUser" placeholder="Dealer username"></div><div class="field"><label>Temporary Password (8+)</label><input id="newDealerPass" type="password" placeholder="Password"></div></div><button class="btn green" style="width:100%;margin-top:8px" onclick="createDealer()">CREATE DEALER</button><div class="head" style="margin-top:14px">Dealer Accounts</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Dealer</th><th>Status</th><th>Actions</th></tr></thead><tbody id="dealerRows"></tbody></table></div></section>
+<section id="adminRecords" class="panel hidden"><div class="head">Dealer Records & PDF</div><div class="admin-grid"><div class="field"><label>Dealer</label><select id="recordDealer"></select></div><div class="field"><label>From Date</label><input type="date" id="recordFrom"></div><div class="field"><label>To Date</label><input type="date" id="recordTo"></div></div><button class="btn green" style="width:100%;margin-top:8px" onclick="loadClientRecords()">VIEW RECORDS</button><div id="clientRecordResults" style="overflow:auto;margin-top:8px"></div><button class="btn dark" style="width:100%;margin-top:8px" onclick="adminPDF()">DOWNLOAD DEALER PDF</button></section>
+<section id="adminDevices" class="panel hidden"><div class="head">Device Approvals & Location</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Dealer / Device</th><th>Location</th><th>Status</th><th>Action</th></tr></thead><tbody id="deviceRows"></tbody></table></div></section>
+<section id="adminActivity" class="panel hidden"><div class="head">Recent Activity</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th></tr></thead><tbody id="activityRows"></tbody></table></div></section></section>
 <script>
-const $=id=>document.getElementById(id);
-let token='',me=null,drawState=null,entries=[],editingId=null;
-let priceStep=0;
-let syncBusy=false;
-let refreshTimer=null;
-
-const QUEUE_KEY='rgPendingEntriesV2';
-
-function msg(text,error=false){
-$('message').textContent=text;
-$('message').classList.remove('hidden','err');
-if(error)$('message').classList.add('err');
-}
-
-async function api(action,data={}){
-const r=await fetch('/api',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({action,token,...data})
-});
-const j=await r.json();
-if(!r.ok||!j.success)throw Error(j.message||j.error||'Request failed');
-return j;
-}
-
-function device(){
-let id=localStorage.getItem('rgDevice');
-if(!id){
-id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
-localStorage.setItem('rgDevice',id);
-}
-return {
-deviceId:id,
-deviceName:navigator.platform||'Browser device',
-browser:navigator.userAgent,
-os:navigator.platform||'Unknown'
-};
-}
-
-async function login(){
-try{
-const r=await api('login',{
-username:$('username').value.trim(),
-password:$('password').value,
-...device()
-});
-token=r.token;
-me=r.user;
-localStorage.setItem('rgToken',token);
-startApp();
-}catch(e){msg(e.message,true);}
-}
-
-async function resume(){
-const t=localStorage.getItem('rgToken');
-if(!t)return;
-try{
-token=t;
-const r=await api('getState');
-me=r.user;
-drawState=r.draw;
-startApp();
-}catch(e){
-localStorage.removeItem('rgToken');
-token='';
-}
-}
-
-function startApp(){
-$('login').classList.add('hidden');
-$('app').classList.remove('hidden');
-$('welcome').textContent=me.username;
-$('roleLabel').textContent=me.role;
-$('navAdmin').classList.toggle('hidden',me.role!=='ADMIN');
-$('entryBar').classList.remove('hidden');
-
-$('historyDate').value=new Date().toLocaleDateString('en-CA');
-for(let h=0;h<24;h++){
-$('historyHour').insertAdjacentHTML(
-'beforeend',
-`<option value="${String(h).padStart(2,'0')}">${String(h).padStart(2,'0')}:00</option>`
-);
-}
-
-buildKeys();
-updateQueueStatus();
-refresh();
-flushQueue();
-
-if(refreshTimer)clearInterval(refreshTimer);
-refreshTimer=setInterval(()=>{
-refresh();
-flushQueue();
-},15000);
-
-tick();
-}
-
-function buildKeys(){
-const keys=['1','2','3','4','5','6','7','8','9','+','0','⌫'];
-$('keypad').innerHTML=keys.map(k=>
-`<button class="${k==='+'||k==='⌫'?'action':''}" onclick="key('${k}')">${k}</button>`
-).join('');
-}
-
-function key(k){
-const n=$('number');
-n.focus();
-if(k==='⌫')n.value=n.value.slice(0,-1);
-else n.value+=k;
-priceStep=0;
-}
-
-function clearFields(){
-editingId=null;
-priceStep=0;
-$('number').value='';
-$('firstPrice').value='';
-$('secondPrice').value='';
-$('number').focus();
-}
-
-function focusPrice(id){
-$(id).focus();
-$(id).select();
-}
-
-function getQueue(){
-try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]');}
-catch{return [];}
-}
-
-function setQueue(q){
-localStorage.setItem(QUEUE_KEY,JSON.stringify(q));
-updateQueueStatus();
-}
-
-function updateQueueStatus(){
-const q=getQueue();
-const pending=q.filter(x=>x.status==='pending').length;
-const failed=q.filter(x=>x.status==='failed').length;
-
-if(failed){
-$('syncStatus').textContent=`${pending} pending · ${failed} failed — tap to retry`;
-$('syncStatus').style.color='#b42318';
-}else if(pending){
-$('syncStatus').textContent=`${pending} entries waiting to sync…`;
-$('syncStatus').style.color='#65746a';
-}else{
-$('syncStatus').textContent='All entries synced';
-$('syncStatus').style.color='#16834a';
-}
-}
-
-async function saveEntry(){
-try{
-if(priceStep===0){
-if(!$('number').value.trim())throw Error('Enter number first');
-priceStep=1;
-focusPrice('firstPrice');
-msg('Enter First Price');
-return;
-}
-
-if(priceStep===1){
-priceStep=2;
-focusPrice('secondPrice');
-msg('Enter Second Price');
-return;
-}
-
-const raw=$('number').value.trim();
-const numbers=raw.split('+').map(x=>x.trim()).filter(Boolean);
-if(!numbers.length)throw Error('Enter at least one number');
-
-if(numbers.some(n=>!/^\d+$/.test(n)))throw Error('Numbers must contain digits only');
-
-const first=Number($('firstPrice').value||0);
-const second=Number($('secondPrice').value||0);
-
-if(first<0||second<0||(!first&&!second))throw Error('Enter First Price or Second Price');
-
-const queue=getQueue();
-const newItems=numbers.map((n,index)=>({
-queueId:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+index+'-'+Math.random()),
-number:n,
-firstPrice:first,
-secondPrice:second,
-id:numbers.length===1?editingId:null,
-status:'pending',
-createdAt:new Date().toISOString()
-}));
-
-setQueue(queue.concat(newItems));
-
-editingId=null;
-$('number').value='';
-priceStep=0;
-$('number').focus();
-
-msg(`${numbers.length} entr${numbers.length===1?'y':'ies'} added to sync queue.`);
-updateQueueStatus();
-
-flushQueue();
-}catch(e){msg(e.message,true);}
-}
-
-async function flushQueue(){
-if(syncBusy||!token||!navigator.onLine)return;
-syncBusy=true;
-
-try{
-let q=getQueue();
-
-while(q.length){
-const item=q[0];
-if(item.status==='failed')break;
-
-try{
-await api('saveEntry',{
-id:item.id||undefined,
-number:item.number,
-firstPrice:item.firstPrice,
-secondPrice:item.secondPrice
-});
-
-q=getQueue();
-q=q.filter(x=>x.queueId!==item.queueId);
-setQueue(q);
-await refreshDataOnly();
-}catch(e){
-q=getQueue();
-const failed=q.find(x=>x.queueId===item.queueId);
-if(failed)failed.status='failed';
-setQueue(q);
-msg('Sync failed: '+e.message,true);
-break;
-}
-}
-}catch(e){
-msg(e.message,true);
-}finally{
-syncBusy=false;
-updateQueueStatus();
-}
-}
-
-function retryQueue(){
-let q=getQueue();
-q=q.map(x=>({...x,status:'pending'}));
-setQueue(q);
-flushQueue();
-}
-
-$('syncStatus').addEventListener('click',retryQueue);
-window.addEventListener('online',flushQueue);
-
-async function refreshDataOnly(){
-try{
-const s=await api('getState');
-drawState=s.draw;
-const r=await api('listEntries');
-entries=r.entries||[];
-renderEntries();
-tick();
-}catch(e){msg(e.message,true);}
-}
-
-async function refresh(){
-await refreshDataOnly();
-}
-
-function renderEntries(){
-$('entryCount').textContent=entries.length;
-$('firstTotal').textContent=entries.reduce((s,e)=>s+Number(e.firstPrice||0),0).toLocaleString('en-PK');
-$('secondTotal').textContent=entries.reduce((s,e)=>s+Number(e.secondPrice||0),0).toLocaleString('en-PK');
-
-$('currentRows').innerHTML=entries.map(e=>
-`<tr>
-<td>${esc(e.number)}</td>
-<td>${Number(e.firstPrice).toLocaleString('en-PK')}</td>
-<td>${Number(e.secondPrice).toLocaleString('en-PK')}</td>
-<td><button onclick="editEntry('${e.id}')">Edit</button> <button class="danger" onclick="removeEntry('${e.id}')">Delete</button></td>
-</tr>`
-).join('')||'<tr><td colspan="4">No entries yet</td></tr>';
-}
-
-function editEntry(id){
-const e=entries.find(x=>x.id===id);
-if(!e)return;
-$('number').value=e.number;
-$('firstPrice').value=e.firstPrice;
-$('secondPrice').value=e.secondPrice;
-editingId=id;
-priceStep=2;
-window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-}
-
-async function removeEntry(id){
-if(!confirm('Delete this entry?'))return;
-try{
-await api('deleteEntry',{id});
-msg('Entry deleted');
-refresh();
-}catch(e){msg(e.message,true);}
-}
-
-function tick(){
-const d=drawState;
-if(!d)return;
-
-$('clock').textContent=new Date().toLocaleString('en-PK',{timeZone:'Asia/Karachi'});
-$('drawStatus').textContent=d.open?'OPEN':'CLOSED';
-$('drawStatus').style.color=d.open?'#16834a':'#b42318';
-
-const m=Math.floor(d.secondsLeft/60);
-const s=d.secondsLeft%60;
-
-$('countdown').textContent=d.open
-?`Closes in ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
-:'Next draw opens at minute 01';
-
-$('entryBar').classList.toggle('hidden',!d.open);
-}
-
-function showTab(t){
-['entry','history','admin'].forEach(x=>
-$(x+'Tab').classList.toggle('hidden',x!==t)
-);
-['Entry','History','Admin'].forEach(x=>
-$('nav'+x).classList.toggle('active',x.toLowerCase()===t)
-);
-if(t==='history')loadHistory();
-if(t==='admin')loadAdmin();
-}
-
-async function loadHistory(){
-try{
-const r=await api('history',{
-date:$('historyDate').value,
-hour:$('historyHour').value
-});
-$('historyRows').innerHTML=(r.entries||[]).map(e=>
-`<tr>
-<td>${esc(String(e.drawHour).padStart(2,'0'))}:00</td>
-<td>${esc(e.number)}</td>
-<td>${e.firstPrice}</td>
-<td>${e.secondPrice}</td>
-<td>${esc(e.dealerName)}</td>
-</tr>`
-).join('')||'<tr><td colspan="5">No records found</td></tr>';
-}catch(e){msg(e.message,true);}
-}
-
-function printHistory(){
-const content=$('historyTab').innerHTML;
-const w=window.open('','_blank');
-w.document.write('<html><head><title>RAZA GAMING Report</title></head><body>'+content+'</body></html>');
-w.document.close();
-w.print();
-}
-
-async function createDealer(){
-try{
-await api('createDealer',{
-username:$('newDealer').value,
-password:$('newDealerPass').value
-});
-$('newDealer').value='';
-$('newDealerPass').value='';
-msg('Dealer created. Admin approval is required.');
-loadAdmin();
-}catch(e){msg(e.message,true);}
-}
-
-async function loadAdmin(){
-try{
-const r=await api('adminUsers');
-
-$('dealersList').innerHTML=r.users.filter(u=>u.role==='DEALER').map(u=>
-`<div class="dealer">
-<b>${esc(u.username)}</b> · ${u.approved?'Approved':'Pending'} · ${u.active?'Active':'Blocked'}
-<div class="row" style="margin-top:6px">
-<button onclick="dealerStatus('${u.id}',true,${!u.approved})">${u.approved?'Unapprove':'Approve'}</button>
-<button onclick="dealerStatus('${u.id}',${!u.active},${u.approved})">${u.active?'Block':'Unblock'}</button>
-<button onclick="resetDealer('${u.id}')">Reset password</button>
-</div>
-</div>`
-).join('')||'No dealers';
-
-const d=await api('devices');
-$('devicesList').innerHTML=d.devices.map(x=>
-`<div class="dealer">
-${esc(x.deviceName)} · ${x.approved?'Approved':'Pending'}
-<div class="muted">Device: ${esc(x.deviceId)} · User ID: ${esc(x.userId)}</div>
-<button onclick="approveDevice('${x.id}',${!x.approved})">${x.approved?'Revoke':'Approve'} device</button>
-</div>`
-).join('')||'No devices';
-
-const a=await api('activity');
-$('activityList').innerHTML=a.activity.slice(0,20).map(x=>
-`<div class="dealer small">${esc(x.username)} · ${esc(x.action)} · ${esc(x.detail)}</div>`
-).join('')||'No activity';
-
-}catch(e){msg(e.message,true);}
-}
-
-async function dealerStatus(id,active,approved){
-try{
-await api('setDealer',{id,active,approved});
-loadAdmin();
-}catch(e){msg(e.message,true);}
-}
-
-async function approveDevice(id,approved){
-try{
-await api('approveDevice',{id,approved});
-loadAdmin();
-}catch(e){msg(e.message,true);}
-}
-
-async function resetDealer(id){
-const p=prompt('Enter new password (minimum 8 characters):');
-if(!p)return;
-try{
-await api('setPassword',{id,password:p});
-msg('Password reset; dealer sessions logged out.');
-}catch(e){msg(e.message,true);}
-}
-
-async function logout(){
-try{await api('logout');}catch{}
-localStorage.removeItem('rgToken');
-location.reload();
-}
-
-function esc(v){
-return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
+const $=id=>document.getElementById(id);let token=localStorage.getItem('rg_token')||'',me=null,entries=[],editId=null,activeField=$('number'),drawInfo=null,closing=false,adminUsers=[],clientRows=[],clientTotals=null;const QUEUE='rg_pending_queue';
+function uid(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2))}
+function device(){let id=localStorage.getItem('rg_device_id');if(!id){id=uid();localStorage.setItem('rg_device_id',id)}return {deviceId:id,deviceName:navigator.userAgent.slice(0,110),browser:navigator.userAgent,os:navigator.platform||'',ip:'',lat:'',lon:'',location:''}}
+async function api(action,data={}){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token,...data})});let j;try{j=await r.json()}catch{throw new Error('Server response was not valid JSON')}if(!r.ok||j.success===false)throw new Error(j.error||'Request failed');return j}
+async function login(){const username=$('loginUser').value.trim(),password=$('loginPass').value;$('loginMsg').textContent='Signing in...';try{const d=await api('login',{username,password,...device()});token=d.token;me=d.user;localStorage.setItem('rg_token',token);await afterLogin()}catch(e){$('loginMsg').textContent=e.message}}
+async function afterLogin(){ $('loginView').classList.add('hidden');if(me.role==='ADMIN'){$('adminApp').classList.remove('hidden');$('adminWelcome').textContent='Welcome, '+me.username;await loadAdmin()}else{$('dealerApp').classList.remove('hidden');setupHours();const today=pkDate();$('historyDate').value=$('reportDate').value=today;tick();await refreshEntries();syncQueue();sendLocation()}}
+function pkDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function sendLocation(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(pos=>api('deviceLocation',{...device(),lat:pos.coords.latitude,lon:pos.coords.longitude,location:pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5)}).catch(()=>{}),()=>{}, {maximumAge:60000,timeout:5000})}
+async function resume(){if(!token)return;try{const s=await api('getState');me=s.user;await afterLogin()}catch{localStorage.removeItem('rg_token');token=''}}
+async function logout(){try{await api('logout')}catch{}localStorage.removeItem('rg_token');token='';me=null;location.reload()}
+function show(which){['main','history','reports'].forEach(v=>$(v+'View').classList.toggle('hidden',v!==which));document.querySelector('.keypad-dock').classList.toggle('hidden',which!=='main')}
+function setupHours(){['historyHour','reportHour'].forEach(id=>{$(id).innerHTML='<option value="ALL">Full Day</option>'+Array.from({length:24},(_,i)=>`<option value="${String(i).padStart(2,'0')}">${String(i).padStart(2,'0')}:00</option>`).join('')})}
+function nowPK(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Karachi'}))}
+function tick(){if(!me||me.role!=='DEALER')return;const d=nowPK(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();$('clock').textContent=d.toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});let left;if(m<57)left=(57-m)*60-s;else left=(60-m+1)*60-s;$('countdown').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');const open=m>=1&&m<57;closing=!open;$('status').textContent=open?'OPEN':'CLOSED';$('status').classList.toggle('closed',!open);$('saveBtn').disabled=!open;$('saveBtn').style.opacity=open?'1':'.45';$('drawline').textContent='Draw '+String(h).padStart(2,'0')+':00 · '+d.toLocaleDateString('en-GB');if(!open&&editId)$('editmode').textContent='LOCKED';}
+setInterval(tick,250);setInterval(()=>{if(me?.role==='DEALER'){refreshEntries().catch(()=>{});syncQueue()}},6000);
+function setActive(el){activeField=el}function press(k){if(closing)return toast('Entry is closed.');if(!activeField)return;activeField.value+=k;if(activeField===$('number')&&activeField.value.length>12)activeField.value=activeField.value.slice(0,12)}function backspace(){if(closing)return toast('Entry is closed.');if(activeField)activeField.value=activeField.value.slice(0,-1)}
+function clearForm(){['number','firstPrice','secondPrice'].forEach(id=>$(id).value='');editId=null;activeField=$('number');$('editmode').textContent='';$('saveBtn').textContent='SAVE ENTRY'}
+function money(n){return Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2})}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+async function refreshEntries(){const d=await api('listEntries');entries=d.entries||[];drawInfo=d.draw;render()}
+function render(){const host=$('entryList');$('entryCount').textContent=entries.length+' entries';host.innerHTML=entries.length?entries.map(e=>`<div class="entryrow"><div><div class="entrymain">${esc(e.number)}</div><div class="entrysub">First: ${money(e.firstPrice)} · Second: ${money(e.secondPrice)}</div></div><div class="actions"><button class="edit" onclick="editEntry('${esc(e.id)}')" ${closing?'disabled':''}>Edit</button><button class="delete" onclick="deleteEntry('${esc(e.id)}')" ${closing?'disabled':''}>Delete</button></div></div>`).join(''):'<div class="empty">No entries saved for this draw.</div>';const f=entries.reduce((a,e)=>a+Number(e.firstPrice||0),0),s=entries.reduce((a,e)=>a+Number(e.secondPrice||0),0);$('firstTotal').textContent=money(f);$('secondTotal').textContent=money(s);$('combinedTotal').textContent=money(f+s)}
+async function saveEntry(){if(closing)return toast('Entry is locked during closing.');const x={number:$('number').value.trim(),firstPrice:Number($('firstPrice').value||0),secondPrice:Number($('secondPrice').value||0)};if(!x.number)return toast('Enter a number first.');if(!x.firstPrice&&!x.secondPrice)return toast('Enter First Price or Second Price.');const payload={...x,id:editId||uid()};$('saveBtn').disabled=true;try{await api('saveEntry',payload);$('number').value='';editId=null;activeField=$('number');$('editmode').textContent='';$('saveBtn').textContent='SAVE ENTRY';await refreshEntries();toast('Entry saved to Google Sheet. Prices are kept.')}catch(e){const q=JSON.parse(localStorage.getItem(QUEUE)||'[]');if(!q.some(v=>v.id===payload.id)){q.push(payload);localStorage.setItem(QUEUE,JSON.stringify(q));$('number').value='';editId=null;$('editmode').textContent='';$('saveBtn').textContent='SAVE ENTRY';toast('Connection issue. Entry queued on this device; will retry.')}else toast(e.message)}finally{tick()}}
+async function syncQueue(){let q=JSON.parse(localStorage.getItem(QUEUE)||'[]');if(!q.length)return;const remain=[];for(const item of q){try{await api('saveEntry',item)}catch{remain.push(item)}}localStorage.setItem(QUEUE,JSON.stringify(remain));if(q.length!==remain.length){await refreshEntries().catch(()=>{});toast('Pending entries synced to Google Sheet.')}}
+function editEntry(id){if(closing)return toast('Editing is locked during closing.');const e=entries.find(x=>String(x.id)===String(id));if(!e)return;$('number').value=e.number;$('firstPrice').value=e.firstPrice||'';$('secondPrice').value=e.secondPrice||'';editId=e.id;activeField=$('number');$('editmode').textContent='EDITING';$('saveBtn').textContent='UPDATE ENTRY'}
+async function deleteEntry(id){if(closing)return toast('Deleting is locked during closing.');if(!confirm('Delete this entry?'))return;try{await api('deleteEntry',{id});await refreshEntries();toast('Entry deleted.')}catch(e){toast(e.message)}}
+async function filterHistory(){const host=$('historyResults');host.innerHTML='<div class="empty">Loading...</div>';try{const d=await api('history',{date:$('historyDate').value,hour:$('historyHour').value});host.innerHTML=rowsHtml(d.entries||[],false)}catch(e){host.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+function rowsHtml(list,actions){if(!list.length)return '<div class="empty">No records found.</div>';return list.map(e=>`<div class="entryrow"><div><div class="entrymain">${esc(e.number)}</div><div class="entrysub">${esc(e.drawDate)} · ${esc(e.drawHour)}:00 · First ${money(e.firstPrice)} · Second ${money(e.secondPrice)}</div></div></div>`).join('')}
+async function downloadPDF(kind){try{const d=await api('report',{date:$('reportDate').value,hour:$('reportHour').value});printReport(kind,d.entries||[],d.totals,'Dealer Report')}catch(e){toast(e.message)}}
+function printReport(kind,list,totals,heading){const title=kind==='summary'?'Summary':'Ledger';const content=kind==='summary'?`<h2>${title}</h2><p>Records: ${list.length}</p><p>First: ${money(totals?.first)} | Second: ${money(totals?.second)} | Total: ${money(totals?.total)}</p>`:`<h2>${title}</h2><table><tr><th>Date</th><th>Hour</th><th>Number</th><th>First</th><th>Second</th></tr>${list.map(e=>`<tr><td>${esc(e.drawDate)}</td><td>${esc(e.drawHour)}</td><td>${esc(e.number)}</td><td>${money(e.firstPrice)}</td><td>${money(e.secondPrice)}</td></tr>`).join('')}</table>`;const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to save PDF.');w.document.write(`<html><head><title>RAZA GAMING ${title}</title><style>body{font:14px Arial;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:8px;text-align:left}</style></head><body><h1>RAZA GAMING</h1><p>${esc(heading)} · ${esc(me?.username||'')}</p>${content}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function adminTab(which){['dealers','records','devices','activity'].forEach(x=>$('admin'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==which))}
+async function loadAdmin(){const [u,d,a]=await Promise.all([api('adminUsers'),api('devices'),api('activity')]);adminUsers=u.users||[];renderDealers();renderDevices(d.devices||[]);renderActivity(a.activity||[]);$('recordDealer').innerHTML=adminUsers.filter(x=>x.role==='DEALER').map(x=>`<option value="${esc(x.id)}">${esc(x.username)}</option>`).join('')}
+function adminMsg(t){$('adminMsg').textContent=t;$('adminMsg').style.display='block'}
+function renderDealers(){$('dealerRows').innerHTML=adminUsers.filter(x=>x.role==='DEALER').map(u=>`<tr><td><b>${esc(u.username)}</b><div class="small">${esc(u.id)}</div></td><td>${u.active?'Active':'Disabled'} · ${u.approved?'Approved':'Pending'}</td><td><button class="btn ${u.approved?'':'green'}" onclick="toggleDealer('${esc(u.id)}',${!u.active},${!u.approved})">${u.approved?'Disable / Revoke':'Approve'}</button> <button class="btn" onclick="resetDealer('${esc(u.id)}')">Reset Password</button></td></tr>`).join('')||'<tr><td colspan="3">No dealers yet.</td></tr>'}
+async function createDealer(){try{await api('createDealer',{username:$('newDealerUser').value.trim(),password:$('newDealerPass').value});$('newDealerUser').value=$('newDealerPass').value='';await loadAdmin();adminMsg('Dealer created. Approve the account before first login.')}catch(e){adminMsg(e.message)}}
+async function toggleDealer(id,active,approved){try{await api('setDealer',{id,active,approved});await loadAdmin();adminMsg('Dealer account updated.')}catch(e){adminMsg(e.message)}}
+async function resetDealer(id){const password=prompt('Enter a new password (at least 8 characters):');if(!password)return;try{await api('setPassword',{id,password});adminMsg('Password reset. Dealer must sign in again.')}catch(e){adminMsg(e.message)}}
+function renderDevices(ds){$('deviceRows').innerHTML=ds.map(d=>`<tr><td>${esc(d.username)}<div class="small">${esc(d.deviceName)} · ${esc(d.os)}</div></td><td>${esc(d.location||'Not shared')}<div class="small">${esc(d.lat||'')}, ${esc(d.lon||'')}</div></td><td>${d.approved?'Approved':'Pending'}</td><td><button class="btn ${d.approved?'red':'green'}" onclick="deviceApproval('${esc(d.id)}',${!d.approved})">${d.approved?'Reject':'Approve'}</button></td></tr>`).join('')||'<tr><td colspan="4">No devices.</td></tr>'}
+async function deviceApproval(id,approved){try{await api('approveDevice',{id,approved});await loadAdmin();adminMsg('Device status updated.')}catch(e){adminMsg(e.message)}}
+function renderActivity(list){$('activityRows').innerHTML=list.map(a=>`<tr><td>${esc(a.time)}</td><td>${esc(a.username)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="4">No activity.</td></tr>'}
+async function loadClientRecords(){try{const d=await api('clientReport',{id:$('recordDealer').value,from:$('recordFrom').value,to:$('recordTo').value});clientRows=d.entries||[];clientTotals=d.totals;$('clientRecordResults').innerHTML=`<p><b>${esc(d.client.username)}</b> · ${clientRows.length} entries · First ${money(clientTotals.first)} · Second ${money(clientTotals.second)} · Total ${money(clientTotals.total)}</p><div class="admin-table-wrap"><table class="admin-table"><tr><th>Date</th><th>Hour</th><th>Number</th><th>First</th><th>Second</th></tr>${clientRows.map(e=>`<tr><td>${esc(e.drawDate)}</td><td>${esc(e.drawHour)}</td><td>${esc(e.number)}</td><td>${money(e.firstPrice)}</td><td>${money(e.secondPrice)}</td></tr>`).join('')}</table></div>`}catch(e){$('clientRecordResults').textContent=e.message}}
+function adminPDF(){if(!clientRows.length&&!clientTotals)return adminMsg('Load dealer records first.');printReport('ledger',clientRows,clientTotals,'Admin Dealer Ledger')}
 resume();
-</script>
-</body>
-</html>
+</script></body></html>
